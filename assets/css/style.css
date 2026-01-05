@@ -1,0 +1,114 @@
+*{
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+:root{
+  --color-principal: #00d2ff;
+}
+
+body{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 20px;
+}
+
+.relogio-conteiner{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  width: 100%;
+  background: rgba(255, 255, 255,0.5);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+
+  /*border: 1px solid rgba(255 ,255,255, 0.1);*/
+  /*box-shadow: 0 25px 50px rgba(0 , 0, 0, 0.3);*/
+  /*.....*/
+
+  border: 1px solid var(--color-principal);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5),   
+              0 0 20px var(--color-principal)      
+}
+
+.unidade-tempo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /*min-width: 100px;*/
+  flex: 1 1 120px;
+  color: #fff;
+}
+
+time{
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 350;
+  color: #fff;
+  text-shadow: 0 0 10px var(--color-principal);
+  display: inline-block;  /*Necessário para a transformação de elementos*/
+  min-width: 1.5ch;
+  text-align: center;
+ /* text-align: center;*/
+/* letter-spacing: 2px; */
+
+}
+
+.label{
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  /*margin-top: 5px;*/
+  color: var(--color-principal);
+}
+
+.configuracoes{
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+#colorPicker{
+  border: none;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  background:none;
+}
+
+.animate{
+  animation: flip 0.5s cubic-bezier(0.4,0,0.2,1);
+
+}
+@keyframes flip{
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100%{
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media(max-width: 480px){
+  .relogio-conteiner{
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .unidade-tempo{
+    flex: 1 1 80px;
+  }
+  .configuracoes{
+    font-size: 0.9rem;
+  }
+}
